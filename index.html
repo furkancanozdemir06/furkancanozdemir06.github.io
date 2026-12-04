@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furkancan Özdemir</title>
+<meta name="description" content="Biomedical engineer working on medical data analysis, biosignals and trustworthy medical AI. M.Sc. (Tech.), University of Oulu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfbfa;
+    --surface: #ffffff;
+    --text: #1c1f23;
+    --muted: #5b636d;
+    --line: #e4e6e9;
+    --accent: #2f5d9e;
+    --accent-soft: #e8eef7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1a1d21;
+      --text: #e8eaed;
+      --muted: #9aa3ad;
+      --line: #2a2f35;
+      --accent: #8fb3e8;
+      --accent-soft: #1f2a3a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  nav .brand { font-weight: 600; color: var(--text); }
+  nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+
+  header.hero { padding: 72px 0 48px; }
+  .hero h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .hero .role { font-size: 19px; color: var(--muted); margin: 0 0 20px; }
+  .hero p { max-width: 640px; margin: 0 0 24px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 9px 16px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    font-size: 15px; font-weight: 500;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 24px; font-weight: 600; }
+
+  .focus { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .focus div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .focus strong { display: block; margin-bottom: 4px; }
+  .focus span { color: var(--muted); font-size: 15px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px; margin-bottom: 16px;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 19px; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .card ul { margin: 0 0 12px; padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+  .result {
+    background: var(--accent-soft); border-radius: 8px; padding: 10px 14px;
+    font-size: 15px; margin-bottom: 12px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span {
+    font-size: 13px; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+
+  .timeline .item { display: grid; grid-template-columns: 150px 1fr; gap: 16px; margin-bottom: 22px; }
+  .timeline .when { color: var(--muted); font-size: 14px; padding-top: 2px; }
+  .timeline h3 { margin: 0; font-size: 17px; }
+  .timeline .org { color: var(--muted); font-size: 15px; margin-bottom: 4px; }
+  .timeline p { margin: 0; font-size: 15px; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .skills h3 { font-size: 15px; margin: 0 0 6px; }
+  .skills p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  footer { padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    header.hero { padding: 48px 0 32px; }
+    .timeline .item { grid-template-columns: 1fr; gap: 2px; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Furkancan Özdemir</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <h1>Furkancan Özdemir</h1>
+    <p class="role">Biomedical engineer · Medical data analysis · Biosignals &amp; medical AI</p>
+    <p>I turn noisy health data into results people can trust. I hold an M.Sc. (Tech.) in Biomedical Engineering, Medical Data Analysis, from the University of Oulu. My work covers heart rate variability from bed sensors, motion-robust heart rate from wrist PPG, and fairness of deep learning models on retinal images. I care about careful validation: reference measurements, no test-set tuning, and results broken down per subject and per patient group.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:furkancan.ozdemir@outlook.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/furkancan-ozdemir">LinkedIn</a>
+      <a class="btn" href="https://github.com/furkancanozdemir06">GitHub</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>What I work on</h2>
+    <div class="focus">
+      <div><strong>Biosignal analysis</strong><span>ECG, BCG, PPG and heart rate variability: filtering, artefact handling, spectral analysis.</span></div>
+      <div><strong>Validation</strong><span>Agreement with reference measurements (Bland-Altman), leave-one-subject-out evaluation.</span></div>
+      <div><strong>Medical AI</strong><span>Vision transformers, parameter-efficient fine-tuning, subgroup fairness evaluation.</span></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects &amp; research</h2>
+
+    <article class="card">
+      <h3>Motion-robust heart rate from wrist PPG</h3>
+      <div class="meta">Independent project · Nov 2026 · <a href="https://github.com/furkancanozdemir06/ppg-hr-motion">github.com/furkancanozdemir06/ppg-hr-motion</a></div>
+      <div class="result">Mean absolute error reduced from 17.73 to 9.06 bpm across 15 subjects.</div>
+      <ul>
+        <li>Heart-rate estimation from wrist PPG during daily activities on PPG-DaLiA (15 subjects, 64,697 windows, ECG reference).</li>
+        <li>Compared an FFT baseline, accelerometer spectral subtraction, Viterbi tracking and a 157k-parameter spectral 1D CNN.</li>
+        <li>Leave-one-subject-out evaluation with all parameters fixed before looking at results.</li>
+        <li>Per-activity analysis: tracking wins at rest (1.7 bpm while sitting), the CNN wins during motion.</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>SciPy</span><span>PyTorch</span><span>Signal processing</span><span>Unit tests</span></div>
+    </article>
+
+    <article class="card">
+      <h3>Fairness of vision transformers on retinal images</h3>
+      <div class="meta">Research internship · Center for Machine Vision and Signal Analysis, University of Oulu · Jun–Aug 2025</div>
+      <div class="result">Overall F1 about 0.8, but the models favoured one racial group over others.</div>
+      <ul>
+        <li>Fine-tuned DINOv2 with four parameter-efficient methods (LoRA, ConvPass, AdaptFormer, VPT) against a multi-head baseline for age-related macular degeneration classification from fundus images (Harvard-FairVision).</li>
+        <li>Prepared the study subset and ran experiment batches on the CSC Mahti supercomputer (SLURM).</li>
+        <li>Built an evaluation pipeline with AUC, F1, Kappa and subgroup fairness metrics.</li>
+      </ul>
+      <div class="tags"><span>PyTorch</span><span>DINOv2</span><span>LoRA</span><span>HPC</span><span>Fairness</span></div>
+    </article>
+
+    <article class="card">
+      <h3>Heart rate variability from ballistocardiogram signals</h3>
+      <div class="meta">Master's thesis · University of Oulu · Nov 2025–Mar 2026 · Supervisor Prof. Tapio Seppänen</div>
+      <div class="result">Bed-sensor heart rate variability validated against ECG in 35 subjects.</div>
+      <ul>
+        <li>Processing chain for bed-embedded BCG with an ECG reference: filtering, R-peak detection, artefact handling and spectral HRV estimation.</li>
+        <li>Data-quality rules rejected about 25% of corrupted intervals before analysis.</li>
+        <li>Agreement assessed with Bland-Altman analysis, correlation and hypothesis testing.</li>
+      </ul>
+      <div class="tags"><span>MATLAB</span><span>BCG</span><span>ECG</span><span>HRV</span><span>Statistics</span></div>
+    </article>
+
+    <article class="card">
+      <h3>Speech emotion recognition</h3>
+      <div class="meta">Affective Computing course · University of Oulu · Fall 2025 · Team of 6</div>
+      <ul>
+        <li>Compared DNN, CNN, LSTM and CRNN-with-attention models on MFCC and LPC features for 8-class emotion recognition (RAVDESS).</li>
+      </ul>
+      <div class="tags"><span>PyTorch</span><span>Audio features</span><span>Deep learning</span></div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience &amp; education</h2>
+    <div class="timeline">
+      <div class="item">
+        <div class="when">Nov 2025 – Mar 2026</div>
+        <div><h3>Thesis Researcher</h3><div class="org">University of Oulu, CMVS · Oulu, Finland</div><p>Heart rate variability from bed-embedded sensors, validated against ECG.</p></div>
+      </div>
+      <div class="item">
+        <div class="when">Jun 2025 – Aug 2025</div>
+        <div><h3>Research Intern, Machine Learning</h3><div class="org">Center for Machine Vision and Signal Analysis, University of Oulu · Oulu, Finland</div><p>Vision transformer fine-tuning and fairness evaluation on fundus images.</p></div>
+      </div>
+      <div class="item">
+        <div class="when">2024 – 2026</div>
+        <div><h3>M.Sc. (Tech.), Biomedical Engineering, Medical Data Analysis</h3><div class="org">University of Oulu · GPA 4.25/5</div><p>Deep Learning (5/5), Machine Learning (5/5), Big Data Processing (5/5), Affective Computing (5/5), Biosignal Processing, Machine Vision, Neuroimaging.</p></div>
+      </div>
+      <div class="item">
+        <div class="when">Dec 2023 – Jul 2024</div>
+        <div><h3>Data Analyst</h3><div class="org">VFS Global · Ankara, Turkey</div><p>Recurring Python reporting for senior international stakeholders; insights contributed to a 15% improvement in operational profit margin.</p></div>
+      </div>
+      <div class="item">
+        <div class="when">2018 – 2023</div>
+        <div><h3>B.Sc., Biomedical Engineering</h3><div class="org">Ankara University · GPA 3.58/4.00</div><p>Internships in quality assurance at Nüve (medical equipment manufacturer) and clinical engineering at Ankara City Hospital.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Programming &amp; data</h3><p>Python (pandas, NumPy, SciPy, scikit-learn), SQL, MATLAB, Power BI, R (basic)</p></div>
+      <div><h3>Machine learning</h3><p>PyTorch, vision transformers, parameter-efficient fine-tuning, 1D CNNs, LSTM</p></div>
+      <div><h3>Evaluation &amp; statistics</h3><p>Bland-Altman, hypothesis testing, regression, AUC/F1/Kappa, subgroup fairness metrics</p></div>
+      <div><h3>Tools</h3><p>Git, Linux, Bash, HPC (SLURM, CSC Mahti), Claude Code</p></div>
+      <div><h3>Languages</h3><p>English (C1), Turkish (native), Finnish (A1, studying)</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Based in Oulu, Finland, and open to roles in Finland and Germany, and to doctoral positions.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:furkancan.ozdemir@outlook.com">furkancan.ozdemir@outlook.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/furkancan-ozdemir">LinkedIn</a>
+      <a class="btn" href="https://github.com/furkancanozdemir06">GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Furkancan Özdemir</div>
+</footer>
+
+</body>
+</html>

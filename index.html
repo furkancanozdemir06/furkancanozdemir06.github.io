@@ -86,6 +86,14 @@
     background: var(--accent-soft); border-radius: 8px; padding: 10px 14px;
     font-size: 15px; margin-bottom: 12px;
   }
+  .psar { display: grid; grid-template-columns: 92px 1fr; gap: 6px 14px; margin: 0 0 14px; font-size: 15px; }
+  .psar dt { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
+  .psar dd { margin: 0; }
+  figure { margin: 0 0 14px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .actions { margin-bottom: 12px; }
+  .btn.small { padding: 6px 12px; font-size: 14px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tags span {
     font-size: 13px; padding: 3px 10px; border-radius: 999px;
@@ -109,6 +117,8 @@
     header.hero { padding: 48px 0 32px; }
     .timeline .item { grid-template-columns: 1fr; gap: 2px; }
     .card { padding: 18px; }
+    .psar { grid-template-columns: 1fr; gap: 0; }
+    .psar dd { margin-bottom: 8px; }
   }
 </style>
 </head>
@@ -153,26 +163,42 @@
 
     <article class="card">
       <h3>Motion-robust heart rate from wrist PPG</h3>
-      <div class="meta">Independent project · Nov 2026 · <a href="https://github.com/furkancanozdemir06/ppg-hr-motion">github.com/furkancanozdemir06/ppg-hr-motion</a></div>
-      <div class="result">Mean absolute error reduced from 17.73 to 9.06 bpm across 15 subjects.</div>
-      <ul>
-        <li>Heart-rate estimation from wrist PPG during daily activities on PPG-DaLiA (15 subjects, 64,697 windows, ECG reference).</li>
-        <li>Compared an FFT baseline, accelerometer spectral subtraction, Viterbi tracking and a 157k-parameter spectral 1D CNN.</li>
-        <li>Leave-one-subject-out evaluation with all parameters fixed before looking at results.</li>
-        <li>Per-activity analysis: tracking wins at rest (1.7 bpm while sitting), the CNN wins during motion.</li>
-      </ul>
+      <div class="meta">Independent project · Nov 2026</div>
+      <div class="result">Mean absolute error cut from 17.73 to 9.06 bpm across 15 subjects.</div>
+      <dl class="psar">
+        <dt>Problem</dt>
+        <dd>Wrist heart-rate sensors work at rest but fail when you move: arm motion swamps the pulse signal.</dd>
+        <dt>Approach</dt>
+        <dd>On PPG-DaLiA (15 subjects, 64,697 windows, ECG reference) I compared an FFT baseline, accelerometer spectral subtraction, Viterbi tracking and a 157k-parameter spectral 1D CNN. Leave-one-subject-out evaluation, with every parameter fixed before looking at results.</dd>
+        <dt>Finding</dt>
+        <dd>No single method wins everywhere. Tracking is best in low-motion activities (1.7 bpm while sitting); the CNN is best when the wrist moves (cycling, stairs, walking).</dd>
+        <dt>Next</dt>
+        <dd>Choose the method per window from the motion level, instead of using one method for all.</dd>
+      </dl>
+      <figure>
+        <img src="assets/ppg_mae_by_activity.png" alt="Bar chart of mean absolute error by activity for four methods. Subtraction plus tracking has the lowest error while sitting, working and driving; the spectral CNN has the lowest error during cycling, stairs, walking and table soccer." loading="lazy" width="1500" height="620">
+        <figcaption>Error by activity, lower is better. Dark blue: subtraction + tracking. Orange: spectral CNN.</figcaption>
+      </figure>
+      <div class="actions">
+        <a class="btn small primary" href="https://github.com/furkancanozdemir06/ppg-hr-motion">Code on GitHub</a>
+      </div>
       <div class="tags"><span>Python</span><span>SciPy</span><span>PyTorch</span><span>Signal processing</span><span>Unit tests</span></div>
     </article>
 
     <article class="card">
       <h3>Fairness of vision transformers on retinal images</h3>
       <div class="meta">Research internship · Center for Machine Vision and Signal Analysis, University of Oulu · Jun–Aug 2025</div>
-      <div class="result">Overall F1 about 0.8, but the models favoured one racial group over others.</div>
-      <ul>
-        <li>Fine-tuned DINOv2 with four parameter-efficient methods (LoRA, ConvPass, AdaptFormer, VPT) against a multi-head baseline for age-related macular degeneration classification from fundus images (Harvard-FairVision).</li>
-        <li>Prepared the study subset and ran experiment batches on the CSC Mahti supercomputer (SLURM).</li>
-        <li>Built an evaluation pipeline with AUC, F1, Kappa and subgroup fairness metrics.</li>
-      </ul>
+      <div class="result">Overall F1 about 0.8, yet the models favoured one racial group over others.</div>
+      <dl class="psar">
+        <dt>Problem</dt>
+        <dd>A medical AI model with a good average score can still work worse for some patient groups, and an average hides it.</dd>
+        <dt>Approach</dt>
+        <dd>I fine-tuned DINOv2 with four parameter-efficient methods (LoRA, ConvPass, AdaptFormer, VPT) against a multi-head baseline for age-related macular degeneration classification from fundus images (Harvard-FairVision). Experiments ran on the CSC Mahti supercomputer (SLURM).</dd>
+        <dt>Finding</dt>
+        <dd>My evaluation pipeline (AUC, F1, Kappa plus subgroup fairness metrics) showed unequal performance across racial groups despite strong overall scores.</dd>
+        <dt>Next</dt>
+        <dd>Test whether bias-mitigation and per-group calibration close the gap without lowering overall accuracy.</dd>
+      </dl>
       <div class="tags"><span>PyTorch</span><span>DINOv2</span><span>LoRA</span><span>HPC</span><span>Fairness</span></div>
     </article>
 
@@ -180,20 +206,26 @@
       <h3>Heart rate variability from ballistocardiogram signals</h3>
       <div class="meta">Master's thesis · University of Oulu · Nov 2025–Mar 2026 · Supervisor Prof. Tapio Seppänen</div>
       <div class="result">Bed-sensor heart rate variability validated against ECG in 35 subjects.</div>
-      <ul>
-        <li>Processing chain for bed-embedded BCG with an ECG reference: filtering, R-peak detection, artefact handling and spectral HRV estimation.</li>
-        <li>Data-quality rules rejected about 25% of corrupted intervals before analysis.</li>
-        <li>Agreement assessed with Bland-Altman analysis, correlation and hypothesis testing.</li>
-      </ul>
+      <dl class="psar">
+        <dt>Problem</dt>
+        <dd>A sensor under the mattress could monitor the heart without electrodes, but only if its measurements agree with ECG.</dd>
+        <dt>Approach</dt>
+        <dd>A MATLAB processing chain for bed-embedded BCG with an ECG reference: filtering, R-peak detection, artefact handling and spectral HRV estimation. Data-quality rules rejected about 25% of corrupted intervals before analysis.</dd>
+        <dt>Finding</dt>
+        <dd>Agreement with ECG quantified using Bland-Altman analysis, correlation and hypothesis testing; the method is documented for reproducibility.</dd>
+      </dl>
       <div class="tags"><span>MATLAB</span><span>BCG</span><span>ECG</span><span>HRV</span><span>Statistics</span></div>
     </article>
 
     <article class="card">
       <h3>Speech emotion recognition</h3>
       <div class="meta">Affective Computing course · University of Oulu · Fall 2025 · Team of 6</div>
-      <ul>
-        <li>Compared DNN, CNN, LSTM and CRNN-with-attention models on MFCC and LPC features for 8-class emotion recognition (RAVDESS).</li>
-      </ul>
+      <dl class="psar">
+        <dt>Problem</dt>
+        <dd>Recognise eight emotions from short speech recordings (RAVDESS).</dd>
+        <dt>Approach</dt>
+        <dd>Compared DNN, CNN, LSTM and CRNN-with-attention models on MFCC and LPC features, evaluated with accuracy, precision, recall, F1 and confusion matrices.</dd>
+      </dl>
       <div class="tags"><span>PyTorch</span><span>Audio features</span><span>Deep learning</span></div>
     </article>
   </section>

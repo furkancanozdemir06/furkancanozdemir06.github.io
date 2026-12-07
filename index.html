@@ -92,6 +92,8 @@
   figure { margin: 0 0 14px; }
   figure img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
   figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .source { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
   .actions { margin-bottom: 12px; }
   .btn.small { padding: 6px 12px; font-size: 14px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -117,6 +119,7 @@
     header.hero { padding: 48px 0 32px; }
     .timeline .item { grid-template-columns: 1fr; gap: 2px; }
     .card { padding: 18px; }
+    .pair { grid-template-columns: 1fr; gap: 0; }
     .psar { grid-template-columns: 1fr; gap: 0; }
     .psar dd { margin-bottom: 8px; }
   }
@@ -160,6 +163,41 @@
 
   <section id="projects">
     <h2>Projects &amp; research</h2>
+
+    <article class="card">
+      <h3>Access to care in Finland</h3>
+      <div class="meta">Independent project · Dec 2026</div>
+      <div class="result">From open health data to a Power BI report that also shows which numbers to trust.</div>
+      <dl class="psar">
+        <dt>Problem</dt>
+        <dd>Waiting times differ widely between Finland's wellbeing services counties, but some of the published figures have gaps or sudden jumps.</dd>
+        <dt>Approach</dt>
+        <dd>A pipeline from THL's open data to Power BI: a Python download, cleaning and modelling in Databricks SQL (star schema), seven automated quality checks and a three-page report. Built with Claude Code.</dd>
+        <dt>Finding</dt>
+        <dd>In North Ostrobothnia, people waiting over six months for specialised care rose from 1.1 to 89.5 per 10,000 residents between 2015 and 2025. Nationally, the figure rose from 2.5 to 36.0. The county's large changes in 2021–2023 are flagged for review.</dd>
+        <dt>Next</dt>
+        <dd>Update the data automatically when THL publishes new figures.</dd>
+      </dl>
+      <figure>
+        <a href="assets/care_access_overview.png"><img src="assets/care_access_overview.png" alt="Power BI page with a bar chart and map of the share of doctor's appointments with a wait of more than 7 days in 2025. The national figure is 54.7 percent and 14 counties are above it." loading="lazy" width="1526" height="849"></a>
+        <figcaption>Doctor's appointments with a wait of more than 7 days, 2025. Orange: longer waits than the national figure. Grey: incomplete data.</figcaption>
+      </figure>
+      <div class="pair">
+        <figure>
+          <a href="assets/care_access_trend.png"><img src="assets/care_access_trend.png" alt="Line chart of waits over six months for specialised care, 2015 to 2025. North Ostrobothnia rises to 89.5 per 10,000 residents and the whole country to 36.0." loading="lazy" width="1526" height="854"></a>
+          <figcaption>One county over time, next to the national figure.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/care_access_quality.png"><img src="assets/care_access_quality.png" alt="Table of counties by year, with each value marked OK, Review, Known gap or Missing." loading="lazy" width="1525" height="853"></a>
+          <figcaption>Data quality for every county and year.</figcaption>
+        </figure>
+      </div>
+      <div class="actions">
+        <a class="btn small primary" href="https://github.com/furkancanozdemir06/finland-care-access">Code on GitHub</a>
+      </div>
+      <div class="tags"><span>Power BI</span><span>DAX</span><span>Databricks</span><span>SQL</span><span>Python</span><span>Data quality</span></div>
+      <p class="source">Data: THL, <a href="https://sotkanet.fi">Sotkanet.fi</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Filtered, modelled and flagged for quality by me.</p>
+    </article>
 
     <article class="card">
       <h3>Motion-robust heart rate from wrist PPG</h3>

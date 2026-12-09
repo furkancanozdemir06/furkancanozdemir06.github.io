@@ -165,6 +165,36 @@
     <h2>Projects &amp; research</h2>
 
     <article class="card">
+      <h3>When to trust a bed sensor's breathing rate</h3>
+      <div class="meta">Independent project · Dec 2026</div>
+      <div class="result">Showing only the most trusted 80% of minutes cut the error from 0.87 to 0.31 breaths/min in 14 people the method had never seen.</div>
+      <dl class="psar">
+        <dt>Problem</dt>
+        <dd>An under-mattress sensor estimates breathing rate well on average, but some minutes are badly wrong. An app should show a gap, not a wrong number.</dd>
+        <dt>Approach</dt>
+        <dd>On open sleep data (22 adults, 53 nights at home, chest-belt reference) I estimated breathing rate for every minute and scored each minute's confidence from the bed signal alone. The score and its cutoff were fixed on 8 people and saved, then tested once on 14 others. Built in Python with Claude Code.</dd>
+        <dt>Finding</dt>
+        <dd>96% of the minutes shown were within 1 breath/min of the belt. Hiding minutes by movement alone did clearly worse. The two devices' clocks drifted apart by 8–33 seconds per hour; correcting it halved the median error.</dd>
+        <dt>Next</dt>
+        <dd>Validate in children, whose breathing, weight and movement differ from adults'.</dd>
+      </dl>
+      <figure>
+        <a href="assets/bcg_breathing_coverage.png"><img src="assets/bcg_breathing_coverage.png" alt="Line chart of mean breathing-rate error against the share of minutes shown. Hiding minutes by the confidence score keeps the error lower than hiding them by movement alone; at 80% of minutes shown the error is 0.31 breaths per minute." loading="lazy" width="1500" height="630"></a>
+        <figcaption>Showing fewer minutes makes the shown ones more accurate. 14 test people, 31 nights.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/bcg_breathing_example.png"><img src="assets/bcg_breathing_example.png" alt="Two one-minute examples of the bed sensor signal above the chest belt signal. Left: a steady minute with confidence 1.00 where the bed estimate of 16.9 breaths per minute matches the belt. Right: a minute disturbed by movement with confidence 0.23, estimate 26.0 against the belt's 20.5, which is hidden." loading="lazy" width="1430" height="660"></a>
+        <figcaption>A minute that is shown (left) and one that is hidden (right).</figcaption>
+      </figure>
+      <div class="actions">
+        <a class="btn small primary" href="https://github.com/furkancanozdemir06/bcg-breathing-confidence">Code on GitHub</a>
+        <a class="btn small" href="assets/bcg_breathing_summary.pdf">One-page summary (PDF)</a>
+      </div>
+      <div class="tags"><span>Python</span><span>SciPy</span><span>scikit-learn</span><span>BCG</span><span>Signal processing</span><span>Validation</span></div>
+      <p class="source">Data: Li, Huang, Yang &amp; Shen (2024), <a href="https://doi.org/10.6084/m9.figshare.26013157">Figshare</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Filtered, resampled, windowed and clock-realigned by me.</p>
+    </article>
+
+    <article class="card">
       <h3>Access to care in Finland</h3>
       <div class="meta">Independent project · Dec 2026</div>
       <div class="result">From open health data to a Power BI report that also shows which numbers to trust.</div>
